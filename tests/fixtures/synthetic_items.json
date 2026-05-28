@@ -1,0 +1,50 @@
+[
+  {
+    "name": "AI textbook reference for sem 5",
+    "category": "books_current_sem",
+    "raw_request": "i need a reference book for AI subject",
+    "expected_class": "need"
+  },
+  {
+    "name": "new running shoes (replacement)",
+    "category": "shoes_sports",
+    "raw_request": "my running shoes are worn out, need new ones for gym",
+    "expected_class": "need"
+  },
+  {
+    "name": "OnePlus Watch 2",
+    "category": "watch",
+    "raw_request": "thinking of getting a smartwatch",
+    "expected_class": "want"
+  },
+  {
+    "name": "new phone",
+    "category": "phone",
+    "raw_request": "want a new phone, current one is fine but i want newer model",
+    "expected_class": "want"
+  },
+  {
+    "name": "ethnic kurta for diwali",
+    "category": "clothes_ethnic",
+    "raw_request": "diwali is coming, need a new kurta",
+    "expected_class": "need"
+  },
+  {
+    "name": "second pair of casual sneakers",
+    "category": "shoes_casual",
+    "raw_request": "want one more pair of casual sneakers, just like collecting",
+    "expected_class": "want"
+  },
+  {
+    "name": "external SSD",
+    "category": "electronics_misc",
+    "raw_request": "laptop ssd full, ML datasets need space",
+    "expected_class": "need"
+  },
+  {
+    "name": "premium spotify upgrade",
+    "category": "subscriptions",
+    "raw_request": "want premium spotify",
+    "expected_class": "want"
+  }
+]

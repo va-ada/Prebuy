@@ -1,0 +1,74 @@
+{
+  "user": {
+    "name": "Sample User",
+    "age": 20,
+    "height_cm": 175,
+    "occupation": "BTech AIML sem 5",
+    "institution": "Demo Institute of Technology",
+    "city": "Pune",
+    "locality": "Kothrud",
+    "residence_type": "family"
+  },
+  "possessions": [
+    {
+      "category": "phone",
+      "label": "OnePlus Nord CE 3",
+      "details": {"plan_inr": 299, "primary_use": "daily", "storage_gb": 128},
+      "condition": "good",
+      "age_months": 14
+    },
+    {
+      "category": "laptop",
+      "label": "Dell Inspiron 15",
+      "details": {"use": "college + ml coursework", "ram_gb": 16, "ssd_gb": 512},
+      "condition": "okay",
+      "age_months": 30
+    },
+    {
+      "category": "earbuds",
+      "label": "OnePlus Buds Z2",
+      "details": {"primary_use": "calls + music"},
+      "condition": "good",
+      "age_months": 6
+    },
+    {
+      "category": "shoes_sports",
+      "label": "Nike Revolution",
+      "details": {"used_for": "gym, occasional run"},
+      "condition": "worn",
+      "age_months": 22
+    },
+    {
+      "category": "books_current_sem",
+      "label": "AI Russell & Norvig",
+      "details": {"owned": true, "subject": "AI"},
+      "condition": "new",
+      "age_months": 1
+    }
+  ],
+  "expense_estimates": [
+    {
+      "category": "food_outside",
+      "ai_estimate_min": 3000,
+      "ai_estimate_max": 4500,
+      "ai_rationale": "Pune BTech, lives with family; ~4-6 outings/week",
+      "user_confirmed_value": 3800,
+      "source": "user_confirmed"
+    },
+    {
+      "category": "transport",
+      "ai_estimate_min": 800,
+      "ai_estimate_max": 1500,
+      "ai_rationale": "Kothrud to campus — short bus/auto",
+      "user_confirmed_value": 1200,
+      "source": "user_confirmed"
+    },
+    {
+      "category": "prints_assignments",
+      "ai_estimate_min": 200,
+      "ai_estimate_max": 500,
+      "ai_rationale": "AIML sem has weekly submissions",
+      "source": "ai_proposed"
+    }
+  ]
+}
