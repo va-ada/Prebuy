@@ -1,0 +1,40 @@
+# Secrets and runtime data — never commit
+.env
+.env.*
+!.env.example
+data/
+logs/
+backups/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+
+# Test / lint caches
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Build artefacts
+dist/
+build/
+*.egg-info/
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Local DB files dropped anywhere
+*.db
+*.sqlite
+*.sqlite3

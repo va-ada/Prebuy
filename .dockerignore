@@ -1,0 +1,38 @@
+.git/
+.gitignore
+.dockerignore
+
+# Secrets / data / logs — never go into the image
+.env
+.env.*
+data/
+logs/
+backups/
+
+# Python caches and venvs
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Test / lint caches
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Tests (not needed at runtime)
+tests/
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Docs (not needed at runtime)
+README.md
+plan.md
+Makefile
