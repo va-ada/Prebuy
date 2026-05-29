@@ -242,3 +242,17 @@ def test_profile_summary_composes_after_full_onboarding(orch, client):
     assert p["user"]["name"] == "Rahul"
     assert len(p["possessions"]) == 1
     assert len(p["expenses"]) == 1
+
+
+# ------------------------------------------------------ skip / escape hatch --
+def test_finish_onboarding_skips_to_done(orch, client):
+    _seed_user_through_basic(orch, client)
+    assert orch.get_section() == "POSSESSIONS"
+    assert orch.finish_onboarding() is True
+    assert orch.get_section() == "DONE"
+
+
+def test_finish_onboarding_noop_without_user(orch):
+    # Can't skip before BASIC has produced a user with the required fields.
+    assert orch.finish_onboarding() is False
+    assert orch.get_section() == "BASIC"

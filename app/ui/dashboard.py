@@ -100,9 +100,18 @@ def render() -> None:
 
     # ---- expense editor (only in EXPENSES) ----------------------------------
     if section == "EXPENSES":
+        if st.button("Skip expenses → start the advisor"):
+            orch.finish_onboarding()
+            st.rerun()
         if "expense_proposals" not in st.session_state:
-            with st.spinner("Generating expense estimates from your profile…"):
-                batch = orch.generate_expense_proposals()
+            try:
+                with st.spinner("Generating expense estimates from your profile…"):
+                    batch = orch.generate_expense_proposals()
+            except (LLMError, CostBudgetExceeded) as exc:
+                st.error("Couldn't generate estimates right now (free-tier rate limit?). "
+                         "Click *Skip expenses* above, or refresh to retry.")
+                logger.warning("expense_gen_failed", extra={"error": type(exc).__name__})
+                return
             st.session_state["expense_proposals"] = [
                 p.model_dump() for p in batch.items
             ]
@@ -153,13 +162,25 @@ def render() -> None:
             st.rerun()
         return
 
-    # ---- chat input ----------------------------------------------------------
+    # ---- onboarding chat input (BASIC / POSSESSIONS) ------------------------
+    # Escape hatch: once the basics are in, never trap the user in setup.
+    if section == "POSSESSIONS" and orch.user_id is not None:
+        st.caption("Tell me what you already **own**, one item at a time — or skip ahead:")
+        if st.button("✓ Done with setup → start the advisor", type="primary"):
+            orch.finish_onboarding()
+            st.rerun()
+
     user_msg = st.chat_input("type a message…")
     if user_msg:
-        with st.spinner("thinking…"):
-            result = orch.handle_message(user_msg, session_id="onboarding")
-        logger.info(
-            "onboarding_turn",
-            extra={"section": result.section, "section_changed": result.section_changed},
-        )
+        try:
+            with st.spinner("thinking…"):
+                result = orch.handle_message(user_msg, session_id="onboarding")
+            logger.info(
+                "onboarding_turn",
+                extra={"section": result.section, "section_changed": result.section_changed},
+            )
+        except (LLMError, CostBudgetExceeded) as exc:
+            st.error("AI is busy (free-tier rate limit?). Wait a moment and resend — "
+                     "or click *Done with setup* to skip ahead.")
+            logger.warning("onboarding_turn_failed", extra={"error": type(exc).__name__})
         st.rerun()

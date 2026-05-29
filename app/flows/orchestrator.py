@@ -168,6 +168,18 @@ class Orchestrator:
             return "EXPENSES"
         return "DONE"
 
+    def finish_onboarding(self) -> bool:
+        """Escape hatch: mark POSSESSIONS + EXPENSES complete so the user can jump
+        straight to the advisor without grinding through every setup question.
+        Requires BASIC to be done. Returns True once onboarding is complete."""
+        user = self.user
+        if user is None or not self._basic_required_met(user):
+            return False
+        for section in ("POSSESSIONS", "EXPENSES"):
+            if not self._section_marked_complete(user.id, section):  # type: ignore[arg-type]
+                self._mark_section_complete(user.id, "onboarding", section)  # type: ignore[arg-type]
+        return True
+
     # -------------------------------------------------------- chat dispatcher --
     def handle_message(self, content: str, session_id: str = "onboarding") -> HandlerResult:
         section = self.get_section()
